@@ -187,6 +187,7 @@ export const buildCapabilities = (project: ProjectInfo): ReadonlySet<Capability>
   if (project.hasRadixUi === true) capabilities.add("radix-ui");
   if (project.hasBaseUi === true) capabilities.add("base-ui");
   if (project.hasReactAriaComponents === true) capabilities.add("react-aria");
+  if (project.hasOpenTui === true) capabilities.add("opentui");
   if (project.hasTanstackTable === true) capabilities.add("tanstack-table");
   if (project.hasTanstackVirtual === true) capabilities.add("tanstack-virtual");
   if (project.hasTanstackForm === true) capabilities.add("tanstack-form");

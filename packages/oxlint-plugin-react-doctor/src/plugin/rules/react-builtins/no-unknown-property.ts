@@ -93,6 +93,7 @@ export const noUnknownProperty = defineRule({
   title: "Unknown DOM property",
   severity: "warn",
   tags: ["react-jsx-only"],
+  disabledWhen: ["opentui"],
   recommendation:
     "Use the prop name React expects, like `className`, `htmlFor`, or `tabIndex`, so the attribute is applied correctly.",
   create: (context) => {

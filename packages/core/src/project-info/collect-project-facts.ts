@@ -40,6 +40,7 @@ import { hasRadixUiDependency } from "./has-radix-ui-dependency.js";
 import { detectShadcnUi } from "./detect-shadcn-ui.js";
 
 const REACT_ARIA_COMPONENT_PACKAGES = ["react-aria-components"];
+const OPENTUI_REACT_PACKAGES = ["@opentui/react"];
 const TANSTACK_TABLE_PACKAGES = ["@tanstack/react-table"];
 const TANSTACK_VIRTUAL_PACKAGES = ["@tanstack/react-virtual"];
 const TANSTACK_FORM_PACKAGES = ["@tanstack/react-form"];
@@ -122,6 +123,7 @@ export interface WorkspaceFacts {
   hasRadixUi: boolean;
   hasBaseUi: boolean;
   hasReactAriaComponents: boolean;
+  hasOpenTui: boolean;
   hasTanstackTable: boolean;
   hasTanstackVirtual: boolean;
   hasTanstackForm: boolean;
@@ -414,6 +416,7 @@ const evaluateManifestFacts = (
   facts.hasBaseUi = facts.hasBaseUi || hasBaseUiDependency(packageJson);
   facts.hasReactAriaComponents =
     facts.hasReactAriaComponents || hasAnyDependency(packageJson, REACT_ARIA_COMPONENT_PACKAGES);
+  facts.hasOpenTui = facts.hasOpenTui || hasAnyDependency(packageJson, OPENTUI_REACT_PACKAGES);
   facts.hasTanstackTable =
     facts.hasTanstackTable || hasAnyDependency(packageJson, TANSTACK_TABLE_PACKAGES);
   facts.hasTanstackVirtual =
@@ -548,6 +551,7 @@ export const collectWorkspaceFacts = (
     hasRadixUi: false,
     hasBaseUi: false,
     hasReactAriaComponents: false,
+    hasOpenTui: false,
     hasTanstackTable: false,
     hasTanstackVirtual: false,
     hasTanstackForm: false,

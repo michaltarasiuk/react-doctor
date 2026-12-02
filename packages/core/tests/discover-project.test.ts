@@ -266,6 +266,31 @@ describe("discoverProject", () => {
     expect(discoverProject(projectDirectory).hasI18nLibrary).toBe(false);
   });
 
+  it("detects OpenTUI from @opentui/react", () => {
+    const projectDirectory = path.join(tempDirectory, "opentui-app");
+    fs.mkdirSync(projectDirectory, { recursive: true });
+    fs.writeFileSync(
+      path.join(projectDirectory, "package.json"),
+      JSON.stringify({
+        name: "opentui-app",
+        dependencies: { react: "^19.0.0", "@opentui/react": "^0.6.0" },
+      }),
+    );
+
+    expect(discoverProject(projectDirectory).hasOpenTui).toBe(true);
+  });
+
+  it("reports no OpenTUI when @opentui/react is not declared", () => {
+    const projectDirectory = path.join(tempDirectory, "dom-app");
+    fs.mkdirSync(projectDirectory, { recursive: true });
+    fs.writeFileSync(
+      path.join(projectDirectory, "package.json"),
+      JSON.stringify({ name: "dom-app", dependencies: { react: "^19.0.0" } }),
+    );
+
+    expect(discoverProject(projectDirectory).hasOpenTui).toBe(false);
+  });
+
   it("detects React Query from a workspace package when scanning the workspace root", () => {
     const monorepoRoot = path.join(tempDirectory, "react-query-workspace-root");
     const webDirectory = path.join(monorepoRoot, "apps", "web");

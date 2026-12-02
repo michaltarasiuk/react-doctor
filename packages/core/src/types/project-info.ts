@@ -52,6 +52,8 @@ export interface ProjectInfo {
   hasBaseUi?: boolean;
   /** `true` when `react-aria-components` is declared. Drives the `react-aria` capability. */
   hasReactAriaComponents?: boolean;
+  /** `true` when `@opentui/react` is declared. Drives the `opentui` capability. */
+  hasOpenTui?: boolean;
   /** `true` when `@tanstack/react-table` is declared. Drives the `tanstack-table` capability. */
   hasTanstackTable?: boolean;
   /** `true` when `@tanstack/react-virtual` is declared. Drives the `tanstack-virtual` capability. */

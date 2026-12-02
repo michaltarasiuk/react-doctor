@@ -763,6 +763,11 @@ describe("buildCapabilities", () => {
     );
   });
 
+  it("emits `opentui` when @opentui/react is declared", () => {
+    expect(buildCapabilities(baseProject).has("opentui")).toBe(false);
+    expect(buildCapabilities({ ...baseProject, hasOpenTui: true }).has("opentui")).toBe(true);
+  });
+
   it("emits `tailwind`, `tailwind:3.4`, and `tailwind:4` for a Tailwind 4 project", () => {
     const capabilities = buildCapabilities({ ...baseProject, tailwindVersion: "^4.0.0" });
     expect(capabilities.has("tailwind")).toBe(true);

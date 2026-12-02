@@ -47,6 +47,7 @@ export type Capability =
   | "radix-ui"
   | "base-ui"
   | "react-aria"
+  | "opentui"
   | "tanstack-table"
   | "tanstack-virtual"
   | "tanstack-form"

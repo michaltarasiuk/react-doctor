@@ -7893,6 +7893,7 @@
       "category": "Bugs",
       "framework": "global",
       "requires": ["react"],
+      "disabledWhen": ["opentui"],
       "tags": ["react-jsx-only"],
       "isScanRule": false
     }
